@@ -1,3 +1,7 @@
+# Version 1.2.24
+
+* Updating fast_tls to version 1.1.27.
+
 # Version 1.2.23
 
 * Fix TURN nonce reuse from different source addresses (thanks to
