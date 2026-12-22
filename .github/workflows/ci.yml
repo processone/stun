@@ -12,7 +12,7 @@ jobs:
         otp: [20, 25, 26, 27, 28, 29]
     runs-on: ubuntu-24.04
     container:
-      image: public.ecr.aws/docker/library/erlang:${{ matrix.otp }}
+      image: erlang:${{ matrix.otp }}
     steps:
     - uses: actions/checkout@v6
     - run: make
