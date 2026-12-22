@@ -69,6 +69,13 @@ AppendList = fun(Append) ->
 		     end
 	     end,
 
+Rebar2DepsFilter =
+fun(DepsList) ->
+	lists:map(fun({DepName, _HexVersion, Source}) ->
+	              {DepName, ".*", Source}
+		  end, DepsList)
+end,
+
 Rebar3DepsFilter = fun(DepsList) ->
 			   lists:map(fun({DepName,_, {git,_, {tag,Version}}}) ->
 					     {DepName, Version};
@@ -113,6 +120,8 @@ end,
 Rules = [
 	 {[deps], IsRebar3,
 	  Rebar3DepsFilter, []},
+	 {[deps], not IsRebar3,
+	  Rebar2DepsFilter, []},
 	 {[erl_opts], RandUniform,
 	  AppendList([{d, 'RAND_UNIFORM'}]), []},
 	 {[plugins], os:getenv("COVERALLS") == "true",
